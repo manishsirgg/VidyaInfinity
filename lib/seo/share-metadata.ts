@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { siteConfig } from "@/lib/constants/site";
 
-export const DEFAULT_SHARE_IMAGE = "/brand/vidyainfinitylogo.png";
+export const DEFAULT_SHARE_IMAGE = "/brand/vidya-student-share.png";
 
 // Social crawlers require publicly accessible absolute URLs.
 export function resolveShareImage(fileUrl: string | null | undefined, bucket: "course-media" | "institute-media"): string | null {

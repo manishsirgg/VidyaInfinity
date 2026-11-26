@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   title: `${siteConfig.name} | ${siteConfig.tagline}`,
   description: "Global education marketplace and consultancy platform",
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    shortcut: [{ url: "/icon.png", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
   },
   openGraph: {
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     type: "website",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    images: [{ url: "/brand/vidyainfinitylogo.png", alt: `${siteConfig.name} official logo` }],
+    images: [{ url: "/brand/vidya-student-share.png", alt: `${siteConfig.name} official logo` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: "Global education marketplace and consultancy platform",
-    images: ["/brand/vidyainfinitylogo.png"],
+    images: ["/brand/vidya-student-share.png"],
   },
 };
 

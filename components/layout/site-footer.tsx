@@ -35,13 +35,12 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Image
-            src="/logo.svg"
+            src="/brand/vidya-student-horizontal.png"
             alt={`${siteConfig.name} logo`}
-            width={240}
-            height={60}
-            className="h-10 w-auto sm:h-12"
+            width={1400}
+            height={330}
+            className="h-auto w-60 max-w-full"
           />
-          <p className="mt-2 text-sm text-slate-600">{siteConfig.tagline}</p>
           <div className="mt-3 flex items-center gap-2">
             {socialLinks.map(({ href, label, Icon }) => (
               <Link

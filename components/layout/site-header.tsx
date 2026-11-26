@@ -158,12 +158,12 @@ export function SiteHeader() {
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-2.5">
         <Link href="/" className="flex items-center" onClick={() => setMenuOpen(false)}>
           <Image
-            src="/logo.svg"
+            src="/brand/vidya-student-horizontal.png"
             alt={`${siteConfig.name} logo`}
-            width={200}
-            height={40}
+            width={1400}
+            height={330}
             priority
-            className="h-9 w-auto sm:h-10"
+            className="h-auto w-40 shrink-0 sm:w-44"
           />
         </Link>
 
