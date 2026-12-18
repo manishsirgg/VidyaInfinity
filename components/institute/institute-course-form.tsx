@@ -18,7 +18,7 @@ const CERTIFICATE_STATUS_OPTIONS = ["available", "not_available", "optional", "i
 const MAX_MEDIA_FILES = 10;
 const MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024;
 const MAX_VIDEO_SIZE_BYTES = 50 * 1024 * 1024;
-const MAX_SYLLABUS_TEXT_LENGTH = 30000;
+const MAX_SYLLABUS_TEXT_LENGTH = 3000;
 const MAX_SYLLABUS_FILE_BYTES = 10 * 1024 * 1024;
 
 type FileKind = "image" | "video" | null;
@@ -365,9 +365,9 @@ export function InstituteCourseForm({ mode, submitEndpoint, submitMethod, succes
     setMessage("");
     setFieldErrors({});
 
-    if (descriptionWords > 3000) {
+    if (descriptionWords > 300) {
       setState("error");
-      setError("Course details must be 3000 words or fewer.");
+      setError("Course details must be 300 words or fewer.");
       return;
     }
 
@@ -571,7 +571,7 @@ export function InstituteCourseForm({ mode, submitEndpoint, submitMethod, succes
           <Field label="Short summary">
             <input name="summary" defaultValue={initialCourse?.summary ?? ""} placeholder="A quick one-line course pitch" className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
           </Field>
-          <Field label="Description" className="md:col-span-2" helper={`Word count: ${descriptionWords}/3000`}>
+          <Field label="Description" className="md:col-span-2" helper={`Word count: ${descriptionWords}/300`}>
             <textarea name="description" value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Explain what this course covers, learning flow, and outcomes." className="min-h-28 w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
           </Field>
           <Field label="Category">
