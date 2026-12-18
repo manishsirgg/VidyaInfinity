@@ -166,8 +166,8 @@ export async function PATCH(request: Request, { params }: Params) {
     return NextResponse.json({ error: "batchSize must be a non-negative integer" }, { status: 400 });
   }
 
-  if (payload.description !== undefined && payload.description !== null && getWordCount(text(payload.description)) > 3000) {
-    return NextResponse.json({ error: "Course details must be 3000 words or fewer" }, { status: 400 });
+  if (payload.description !== undefined && payload.description !== null && getWordCount(text(payload.description)) > 300) {
+    return NextResponse.json({ error: "Course details must be 300 words or fewer" }, { status: 400 });
   }
 
   const updates: Record<string, unknown> = {
