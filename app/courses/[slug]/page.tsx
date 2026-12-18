@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, BookOpen, CalendarDays, CheckCircle2, Clock3, GraduationCap, Images, Languages, MonitorPlay } from "lucide-react";
+import { ArrowDown, ArrowLeft, BookOpen, CalendarDays, CheckCircle2, Clock3, FileText, GraduationCap, Images, Languages, MonitorPlay } from "lucide-react";
 import { makeShareMetadata, resolveShareImage } from "@/lib/seo/share-metadata";
 import { notFound } from "next/navigation";
 
