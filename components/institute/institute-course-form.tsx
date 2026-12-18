@@ -132,6 +132,7 @@ export function InstituteCourseForm({ mode, submitEndpoint, submitMethod, succes
   const [newMedia, setNewMedia] = useState<File[]>([]);
   const [syllabusText, setSyllabusText] = useState("");
   const [syllabusPdf, setSyllabusPdf] = useState<File | null>(null);
+  const [brochurePdf, setBrochurePdf] = useState<File | null>(null);
   const [syllabusData, setSyllabusData] = useState<{
     approvedText: string | null;
     approvedFileName: string | null;
@@ -393,6 +394,11 @@ export function InstituteCourseForm({ mode, submitEndpoint, submitMethod, succes
       setError("Syllabus text must be 30,000 characters or fewer.");
       return;
     }
+    if (brochurePdf && (brochurePdf.type !== "application/pdf" || brochurePdf.size > MAX_SYLLABUS_FILE_BYTES || !brochurePdf.name.toLowerCase().endsWith(".pdf"))) {
+      setState("error");
+      setError("Institute brochure must be a PDF up to 10 MB.");
+      return;
+    }
     if (syllabusPdf && (syllabusPdf.type !== "application/pdf" || syllabusPdf.size > MAX_SYLLABUS_FILE_BYTES)) {
       setState("error");
       setError("Syllabus file must be a PDF up to 10 MB.");
@@ -481,6 +487,15 @@ export function InstituteCourseForm({ mode, submitEndpoint, submitMethod, succes
     await removeMarkedMedia(courseId);
     const replacementFailures = await replaceMarkedMedia(courseId);
     const mediaFailures = [...replacementFailures, ...(await uploadNewMedia(courseId))];
+    if (brochurePdf) {
+      const brochureForm = new FormData();
+      brochureForm.set("brochure", brochurePdf);
+      const brochureResponse = await fetch(`/api/institute/courses/${courseId}/brochure`, { method: "POST", body: brochureForm });
+      if (!brochureResponse.ok) {
+        const brochureBody = (await brochureResponse.json().catch(() => null)) as { error?: string } | null;
+        mediaFailures.push(brochureBody?.error ?? "Failed to upload institute brochure.");
+      }
+    }
     const hasPendingSyllabusRequest = (syllabusData?.requests ?? []).some((request) => request.status === "pending_review");
     if ((syllabusText.trim() || syllabusPdf) && hasPendingSyllabusRequest) {
       mediaFailures.push("A syllabus update is already pending review.");
@@ -675,6 +690,20 @@ export function InstituteCourseForm({ mode, submitEndpoint, submitMethod, succes
         {hasPendingSyllabusRequest ? <p className="rounded border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800">A syllabus update is already pending review.</p> : null}
         <textarea value={syllabusText} disabled={hasPendingSyllabusRequest} onChange={(event) => setSyllabusText(event.target.value)} maxLength={MAX_SYLLABUS_TEXT_LENGTH} placeholder="Paste syllabus text (optional)." className="min-h-28 w-full rounded-md border border-slate-300 px-3 py-2 text-sm disabled:bg-slate-100" />
         <input type="file" accept="application/pdf" disabled={hasPendingSyllabusRequest} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm disabled:bg-slate-100" onChange={(event) => setSyllabusPdf(event.target.files?.[0] ?? null)} />
+      </section>
+
+      <section className={`space-y-3 rounded-lg border border-slate-200 p-4 ${step === 4 ? "block" : "hidden"}`}>
+        <div>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-700">Institute Brochure (Optional)</h3>
+          <p className="mt-1 text-xs text-slate-500">Upload a PDF brochure for this course. It will appear as a download link in the public course banner. Maximum file size: 10 MB.</p>
+        </div>
+        {initialCourse?.brochure_file_name ? (
+          <p className="rounded border border-emerald-200 bg-emerald-50 p-2 text-xs text-emerald-800">
+            Current brochure: <a href={initialCourse.brochure_file_url ?? "#"} target="_blank" rel="noreferrer" className="font-semibold underline">{initialCourse.brochure_file_name}</a>
+          </p>
+        ) : null}
+        <input type="file" accept="application/pdf,.pdf" className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" onChange={(event) => setBrochurePdf(event.target.files?.[0] ?? null)} />
+        {brochurePdf ? <p className="text-xs text-slate-600">Selected: {brochurePdf.name} ({formatFileSize(brochurePdf.size)})</p> : null}
       </section>
 
       <div className={`rounded border border-slate-200 p-4 ${step === 4 ? "block" : "hidden"}`}>
