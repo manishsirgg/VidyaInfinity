@@ -64,6 +64,10 @@ export default async function InstituteCourseDetailsPage({ params, searchParams 
           <dt className="font-medium">Syllabus file</dt>
           <dd>{course.syllabus_file_name ?? course.syllabus_file_path ?? "-"}</dd>
         </div>
+        <div className="md:col-span-2">
+          <dt className="font-medium">Institute brochure</dt>
+          <dd>{course.brochure_file_name ? <a href={course.brochure_file_url ?? "#"} target="_blank" rel="noreferrer" className="text-brand-700 underline">{course.brochure_file_name}</a> : "Not uploaded (optional)"}</dd>
+        </div>
       </dl>
 
       <section className="mt-6 rounded border bg-white p-4">
