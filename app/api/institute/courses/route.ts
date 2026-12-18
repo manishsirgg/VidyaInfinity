@@ -79,8 +79,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "title, mode, duration and valid fees are required" }, { status: 400 });
   }
 
-  if (description && getWordCount(description) > 3000) {
-    return NextResponse.json({ error: "Course details must be 3000 words or fewer" }, { status: 400 });
+  if (description && getWordCount(description) > 300) {
+    return NextResponse.json({ error: "Course details must be 300 words or fewer" }, { status: 400 });
   }
 
   const { data: institute, error: instituteError } = await admin.data
