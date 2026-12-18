@@ -85,7 +85,7 @@ export default async function CourseDetailsPage({ params }: { params: Promise<{ 
   const dataClient = admin.ok ? admin.data : supabase;
 
   const baseSelect =
-    "id,title,summary,description,fees,category,subject,level,language,mode,duration,duration_value,duration_unit,schedule,start_date,end_date,admission_deadline,eligibility,learning_outcomes,target_audience,certificate_status,certificate_details,batch_size,placement_support,internship_support,faculty_name,faculty_qualification,support_email,support_phone,status,syllabus_text,syllabus_file_path,course_media(file_url,type),institute:institutes(id,status,verified,rejection_reason,is_deleted)";
+    "id,title,summary,description,fees,category,subject,level,language,mode,duration,duration_value,duration_unit,schedule,start_date,end_date,admission_deadline,eligibility,learning_outcomes,target_audience,certificate_status,certificate_details,batch_size,placement_support,internship_support,faculty_name,faculty_qualification,support_email,support_phone,status,syllabus_text,syllabus_file_path,syllabus_file_url,brochure_file_path,brochure_file_name,brochure_file_url,course_media(file_url,type),institute:institutes(id,status,verified,rejection_reason,is_deleted)";
 
   const byId = await dataClient.from("courses").select(baseSelect).eq("id", slug).eq("status", "approved").eq("is_deleted", false).maybeSingle();
   const byLegacySlug = byId.data
@@ -270,6 +270,20 @@ export default async function CourseDetailsPage({ params }: { params: Promise<{ 
                 {existingActiveEnrollment || !enrollmentOpen ? "View enrollment details" : "See fees & enroll"}
                 <ArrowDown className="size-4" aria-hidden="true" />
               </a>
+              {(course.syllabus_text?.trim() || course.syllabus_file_path || course.brochure_file_url) ? (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {course.syllabus_text?.trim() || course.syllabus_file_path ? (
+                    <a href="#syllabus" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/40 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">
+                      <BookOpen className="size-4" aria-hidden="true" /> View syllabus
+                    </a>
+                  ) : null}
+                  {course.brochure_file_url ? (
+                    <a href={course.brochure_file_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/40 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">
+                      <FileText className="size-4" aria-hidden="true" /> Download brochure
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
             {cover ? (
               <a href="#gallery" aria-label="View course media" className="relative block aspect-[16/10] overflow-hidden rounded-2xl border border-white/25 bg-brand-900 shadow-xl transition hover:border-white/70">
