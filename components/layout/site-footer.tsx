@@ -119,6 +119,11 @@ export function SiteFooter() {
           </Link>
         </div>
       </div>
+      <div className="border-t border-slate-200 px-4 py-4">
+        <p className="mx-auto max-w-7xl text-center text-xs text-slate-500">
+          © {new Date().getFullYear()} Copyright Vidya Infinity (Infinity Global Advisory). All rights reserved.
+        </p>
+      </div>
     </footer>
   );
 }
